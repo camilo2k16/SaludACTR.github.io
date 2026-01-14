@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mente Sana, Aprendizaje Extraordinario | Blog Educativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🧠💡📚';
+            font-size: 80px;
+            position: absolute;
+            top: -20px;
+            right: 50px;
+            opacity: 0.1;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .author {
+            margin-top: 20px;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #5a67d8;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 30px 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .image-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .image-card p {
+            padding: 15px;
+            background: #f7fafc;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .text-content {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .text-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .citation {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            margin: 20px 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 2px solid #667eea;
+        }
+
+        .activity-card h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .quiz-question {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-options {
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            display: block;
+            padding: 12px 20px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .quiz-option.correct {
+            background: #48bb78;
+            color: white;
+            border-color: #48bb78;
+        }
+
+        .quiz-option.incorrect {
+            background: #f56565;
+            color: white;
+            border-color: #f56565;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .interactive-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .flip-card {
+            background: transparent;
+            height: 250px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .flip-card-back {
+            background: #f7fafc;
+            color: #333;
+            transform: rotateY(180deg);
+            font-size: 1.1em;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Mente Sana, Aprendizaje Extraordinario</h1>
+            <p class="subtitle">Descubre cómo la salud pública transforma tu capacidad de aprender</p>
+            <p class="author">👩‍🏫 Por: Astrid Carolina Torrado Remolina</p>
+        </header>
+
+        <nav>
+            <a href="#video">Video</a>
+            <a href="#contenido">Contenido</a>
+            <a href="#presentacion">Presentación</a>
+            <a href="#actividades">Actividades</a>
+        </nav>
+
+        <div class="content">
+            <section id="introduccion">
+                <h2>🌟 ¡Bienvenido a tu viaje de descubrimiento!</h2>
+                <div class="text-content">
+                    <p>¿Sabías que tu salud física y mental influye directamente en tu capacidad de aprender? En este blog exploraremos la fascinante conexión entre la salud pública y el rendimiento académico, descubriendo cómo pequeños cambios en tu bienestar pueden generar grandes resultados en tu aprendizaje.</p>
+                </div>
+            </section>
+
+            <section id="video">
+                <h2>🎬 Video Educativo: La Conexión que Cambia Todo</h2>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">Descubre de manera visual y dinámica cómo la salud pública impacta directamente en tu proceso de aprendizaje:</p>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/IVYjr03Y5DQ?si=PMEz_xopopJ_h6XB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <section id="imagenes">
+                <h2>📸 Galería Visual: Salud que Inspira</h2>
+                <div class="image-gallery">
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600" alt="Estudiantes saludables">
+                        <p>Estudiantes activos y saludables</p>
+                    </div>
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600" alt="Alimentación saludable">
+                        <p>Nutrición para el cerebro</p>
+                    </div>
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Ejercicio y aprendizaje">
+                        <p>Ejercicio: combustible para aprender</p>
+                    </div>
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=600" alt="Salud mental">
+                        <p>Bienestar mental y emocional</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contenido">
+                <h2>📚 Contenido Académico: La Ciencia detrás del Aprendizaje</h2>
+                <div class="text-content">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">El Impacto de la Salud Pública en el Rendimiento Académico</h3>
+                    
+                    <p>La relación entre salud pública y aprendizaje es profunda y multidimensional. Diversos estudios han demostrado que el estado de salud de los estudiantes afecta significativamente su capacidad cognitiva, concentración y rendimiento académico general.</p>
+
+                    <p><strong>Nutrición y función cognitiva:</strong> La alimentación adecuada es fundamental para el desarrollo y funcionamiento cerebral. Los estudiantes que consumen una dieta balanceada rica en nutrientes esenciales muestran mejor capacidad de memoria, atención y procesamiento de información (Gómez-Pinilla, 2008). La deficiencia de micronutrientes como hierro, zinc y vitaminas del complejo B se asocia directamente con disminución en el rendimiento académico.</p>
+
+                    <p><strong>Actividad física y aprendizaje:</strong> El ejercicio regular no solo mejora la salud física, sino que también potencia las funciones cognitivas. La actividad física aumenta el flujo sanguíneo cerebral, promueve la neurogénesis y mejora la plasticidad sináptica, lo que se traduce en mejor memoria, concentración y capacidad de aprendizaje (Hillman et al., 2008).</p>
+
+                    <p><strong>Salud mental y bienestar emocional:</strong> El estrés crónico, la ansiedad y la depresión afectan negativamente la capacidad de aprender. Un ambiente escolar que promueva la salud mental y proporcione apoyo psicológico es esencial para el óptimo desarrollo académico de los estudiantes (Durlak et al., 2011).</p>
+
+                    <p><strong>Sueño y consolidación del aprendizaje:</strong> El descanso adecuado es crucial para la consolidación de la memoria y el procesamiento de información. Los estudiantes que mantienen hábitos de sueño saludables demuestran mejor rendimiento académico, mayor capacidad de atención y mejor regulación emocional.</p>
+
+                    <p><strong>Prevención de enfermedades y asistencia escolar:</strong> Las políticas de salud pública que promueven la vacunación, higiene y prevención de enfermedades tienen un impacto directo en la asistencia escolar. Los estudiantes saludables tienen menos ausencias, lo que se correlaciona positivamente con mejores resultados académicos.</p>
+
+                    <div class="citation">
+                        <strong>Referencias:</strong><br>
+                        Durlak, J. A., Weissberg, R. P., Dymnicki, A. B., Taylor, R. D., & Schellinger, K. B. (2011). The impact of enhancing students' social and emotional learning: A meta-analysis of school-based universal interventions. Child Development, 82(1), 405-432.<br><br>
+                        Gómez-Pinilla, F. (2008). Brain foods: the effects of nutrients on brain function. Nature Reviews Neuroscience, 9(7), 568-578.<br><br>
+                        Hillman, C. H., Erickson, K. I., & Kramer, A. F. (2008). Be smart, exercise your heart: exercise effects on brain and cognition. Nature Reviews Neuroscience, 9(1), 58-65.
+                    </div>
+                </div>
+            </section>
+
+            <section id="presentacion">
+                <h2>🎯 Presentación Multimedia Interactiva</h2>
+                <div class="text-content" style="text-align: center;">
+                    <p style="font-size: 1.2em; margin-bottom: 30px;">Explora nuestra presentación completa con datos, gráficos y análisis profundos sobre esta temática:</p>
+                    <a href="https://gamma.app/docs/Influye-la-Salud-Publica-en-el-Proceso-deAprendizaje-de-los-Estu-539nzo3g5khvcmt" target="_blank" class="btn">
+                        📊 Ver Presentación Completa
+                    </a>
+                </div>
+            </section>
+
+            <section id="actividades">
+                <h2>🎮 Actividades Interactivas</h2>
+                
+                <div class="activity-card">
+                    <h3>Actividad 1: Quiz de Conocimientos 🧩</h3>
+                    <p style="margin-bottom: 20px;">Pon a prueba lo que has aprendido con este quiz interactivo:</p>
+                    
+                    <div class="quiz-question">
+                        <p><strong>1. ¿Cuál de los siguientes nutrientes es esencial para el funcionamiento cognitivo óptimo?</strong></p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q1" value="a" onchange="checkAnswer(1, 'a')"> 
+                                Grasas saturadas
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q1" value="b" onchange="checkAnswer(1, 'b')"> 
+                                Vitaminas del complejo B, hierro y zinc
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q1" value="c" onchange="checkAnswer(1, 'c')"> 
+                                Azúcares refinados
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p><strong>2. ¿Cómo mejora el ejercicio físico el aprendizaje?</strong></p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q2" value="a" onchange="checkAnswer(2, 'a')"> 
+                                Solo mejora la condición física
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q2" value="b" onchange="checkAnswer(2, 'b')"> 
+                                Aumenta el flujo sanguíneo cerebral y promueve la neurogénesis
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q2" value="c" onchange="checkAnswer(2, 'c')"> 
+                                No tiene relación con el aprendizaje
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p><strong>3. ¿Por qué es importante el sueño para el aprendizaje?</strong></p>
+                        <div class="quiz-options">
+                            <label class="quiz-option">
+                                <input type="radio" name="q3" value="a" onchange="checkAnswer(3, 'a')"> 
+                                Solo para descansar el cuerpo
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q3" value="b" onchange="checkAnswer(3, 'b')"> 
+                                Es necesario para la consolidación de la memoria
+                            </label>
+                            <label class="quiz-option">
+                                <input type="radio" name="q3" value="c" onchange="checkAnswer(3, 'c')"> 
+                                No afecta el rendimiento académico
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="score-display" id="scoreDisplay"></div>
+                </div>
+
+                <div class="activity-card">
+                    <h3>Actividad 2: Tarjetas de Conceptos Interactivas 🔄</h3>
+                    <p style="margin-bottom: 20px;">Haz clic en cada tarjeta para descubrir información clave:</p>
+                    
+                    <div class="interactive-cards">
+                        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    🍎<br>NUTRICIÓN
+                                </div>
+                                <div class="flip-card-back">
+                                    Una dieta balanceada mejora la memoria, atención y capacidad de aprendizaje hasta en un 20%
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    🏃<br>EJERCICIO
+                                </div>
+                                <div class="flip-card-back">
+                                    30 minutos de actividad física diaria aumentan la concentración y el rendimiento cognitivo
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    😌<br>SALUD MENTAL
+                                </div>
+                                <div class="flip-card-back">
+                                    El bienestar emocional es fundamental para el aprendizaje efectivo y la retención de información
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    😴<br>SUEÑO
+                                </div>
+                                <div class="flip-card-back">
+                                    8 horas de sueño consolidan la memoria y mejoran la capacidad de resolver problemas
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    💧<br>HIDRATACIÓN
+                                </div>
+                                <div class="flip-card-back">
+                                    El 75% del cerebro es agua. La deshidratación reduce la concentración y el rendimiento
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    🏥<br>PREVENCIÓN
+                                </div>
+                                <div class="flip-card-back">
+                                    Las políticas de salud pública reducen el ausentismo y mejoran el rendimiento escolar
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conclusion">
+                <h2>🌈 Reflexión Final</h2>
+                <div class="text-content">
+                    <p style="font-size: 1.2em; text-align: center; font-weight: 500;">
+                        La salud pública no es solo la ausencia de enfermedad, es el fundamento sobre el cual construimos nuestro potencial de aprendizaje. Cada decisión saludable que tomas hoy es una inversión en tu capacidad de aprender mañana.
+                    </p>
+                    <p style="text-align: center; margin-top: 20px; font-style: italic; color: #667eea;">
+                        "Un estudiante saludable es un estudiante capaz de alcanzar su máximo potencial"
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Blog creado por Astrid Carolina Torrado Remolina</p>
+            <p style="margin-top: 10px;">💜 Comprometidos con la educación y el bienestar estudiantil</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">© 2026 - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        const answers = {
+            1: 'b',
+            2: 'b',
+            3: 'b'
+        };
+
+        let score = 0;
+        let answered = {};
+
+        function checkAnswer(question, selected) {
+            if (answered[question]) return;
+            
+            answered[question] = true;
+            const options = document.querySelectorAll(`input[name="q${question}"]`);
+            
+            options.forEach(opt => {
+                const label = opt.parentElement;
+                opt.disabled = true;
+                
+                if (opt.value === answers[question]) {
+                    label.classList.add('correct');
+                    if (selected === answers[question]) {
+                        score++;
+                    }
+                } else if (opt.value === selected && selected !== answers[question]) {
+                    label.classList.add('incorrect');
+                }
+            });
+
+            if (Object.keys(answered).length === 3) {
+                showScore();
+            }
+        }
+
+        function showScore() {
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const percentage = (score / 3 * 100).toFixed(0);
+            let message = '';
+            
+            if (percentage === 100) {
+                message = '🎉 ¡Perfecto! Tienes un conocimiento excelente sobre el tema';
+            } else if (percentage >= 66) {
+                message = '👏 ¡Muy bien! Has comprendido los conceptos principales';
+            } else {
+                message = '💪 ¡Sigue aprendiendo! Revisa el contenido nuevamente';
+            }
+            
+            scoreDisplay.innerHTML = `
+                <div style="font-size: 2em; margin-bottom: 10px;">${percentage}%</div>
+                <div>${message}</div>
+                <div style="margin-top: 10px;">Respuestas correctas: ${score}/3</div>
+            `;
+            scoreDisplay.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
